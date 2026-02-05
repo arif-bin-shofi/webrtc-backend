@@ -11,6 +11,7 @@ import connectDB from "./config/database.js";
 import authRoutes from './routes/auth.routes.js';
 import userRoutes from './routes/user.routes.js';
 import callRoutes from './routes/call.routes.js';
+import conversationRoutes from './routes/conversation.routes.js';
 import { initSocket } from './utils/socket.js';
 
 dotenv.config();
@@ -52,7 +53,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/calls', callRoutes);
-
+app.use('/api/conversations', conversationRoutes);
 app.get('/health', (req, res) => {
   res.json({
     status: 'OK',
